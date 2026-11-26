@@ -430,8 +430,8 @@ setMethod(
   function(conn, statement, ...) {
     rowsAffected <- 0
     statements <- SqlRender::splitSql(statement)
-    if (length(statements) < 1) {
-      warn("Ignoring remaining part of query: ", paste(statements[2:length(statements)], collapse = " "))
+    if (length(statements) > 1) {
+      warn(paste0("Ignoring remaining part of query: ", paste(statements[2:length(statements)], collapse = " ")))
     }
     rowsAffected <- rowsAffected + lowLevelExecuteSql(conn, statements[1])
     return(rowsAffected)
