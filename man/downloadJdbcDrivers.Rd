@@ -7,7 +7,6 @@
 downloadJdbcDrivers(
   dbms,
   pathToDriver = Sys.getenv("DATABASECONNECTOR_JAR_FOLDER"),
-  method = "auto",
   ...
 )
 }
@@ -28,9 +27,9 @@ downloadJdbcDrivers(
 \item{pathToDriver}{The full path to the folder where the JDBC driver .jar files should be downloaded to.
 By default the value of the environment variable "DATABASECONNECTOR_JAR_FOLDER" is used.}
 
-\item{method}{The method used for downloading files. See \code{?download.file} for details and options.}
-
-\item{...}{Further arguments passed on to \code{download.file}.}
+\item{...}{Further arguments passed on to \code{download.file}, for example \code{method}. The default
+download method can also be controlled using \code{options(download.file.method = ...)}. See
+\code{?download.file} for details and options.}
 }
 \value{
 Invisibly returns the destination if the download was successful.
