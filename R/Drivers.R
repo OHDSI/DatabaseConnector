@@ -34,8 +34,9 @@ jdbcDrivers <- new.env()
 #' - "iris" for InterSystems IRIS
 #' - "all" for all aforementioned platforms
 #'  
-#' @param method The method used for downloading files. See `?download.file` for details and options.
-#' @param ... Further arguments passed on to `download.file`.
+#' @param ... Further arguments passed on to `download.file`, for example `method`. The default
+#'        download method can also be controlled using `options(download.file.method = ...)`. See
+#'        `?download.file` for details and options.
 #'
 #' @details
 #' The following versions of the JDBC drivers are currently used:
@@ -56,7 +57,7 @@ jdbcDrivers <- new.env()
 #' \dontrun{
 #' downloadJdbcDrivers("redshift")
 #' }
-downloadJdbcDrivers <- function(dbms, pathToDriver = Sys.getenv("DATABASECONNECTOR_JAR_FOLDER"), method = "auto", ...) {
+downloadJdbcDrivers <- function(dbms, pathToDriver = Sys.getenv("DATABASECONNECTOR_JAR_FOLDER"), ...) {
   if (is.null(pathToDriver) || is.na(pathToDriver) || pathToDriver == "") {
     abort("The pathToDriver argument must be specified. Consider setting the DATABASECONNECTOR_JAR_FOLDER environment variable, for example in the .Renviron file.")
   }
@@ -119,7 +120,7 @@ downloadJdbcDrivers <- function(dbms, pathToDriver = Sys.getenv("DATABASECONNECT
       result <- download.file(
         url = paste0(driverSource$baseUrl, driverSource$fileName),
         destfile = file.path(pathToDriver, driverSource$fileName),
-        method = method
+        ...
       )
       
       extractedFilename <- unzip(file.path(pathToDriver, driverSource$fileName), 
@@ -136,7 +137,7 @@ downloadJdbcDrivers <- function(dbms, pathToDriver = Sys.getenv("DATABASECONNECT
       result <- download.file(
         url = paste0(driverSource$baseUrl, driverSource$fileName),
         destfile = file.path(pathToDriver, driverSource$fileName),
-        method = method
+        ...
       )
     }
     if (unzipSuccess && result == 0) {

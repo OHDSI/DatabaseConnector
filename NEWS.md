@@ -9,6 +9,8 @@ Changes:
 
 3. Setting `JDBC_QUERY_RESULT_FORMAT=JSON` when connecting to Snowflake to avoid 'You must start Java with `--add-opens=java.base/java.nio=org.apache.arrow.memory.core,ALL-UNNAMED`' error.
 
+4. Removed the `method` argument from `downloadJdbcDrivers()`. The download method can now be controlled using `options(download.file.method = ...)` or passed through `...` to `download.file()`.
+
 
 DatabaseConnector 7.2.1
 =======================
